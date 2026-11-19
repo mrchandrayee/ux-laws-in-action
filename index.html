@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d1b">
+  <title>UX Laws in Action — Interactive Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">UX</span><span>INTERFACE <small>ENGINEERING LAB</small></span></a>
+    <div class="top-meta"><span class="live-dot"></span> SIX LAWS IN ACTION <span class="top-divider"></span> PART 3</div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span></span> UX LAWS IN ACTION · PART 3</div>
+      <h1>Design for the way<br><em>people really behave.</em></h1>
+      <p>Six practical principles. Interactive comparisons. Explore the trade-offs and see how small interface decisions change the experience.</p>
+      <div class="intro-stats"><div><strong>06</strong><span>LAWS SHOWN</span></div><div><strong>03</strong><span>PARTS IN SERIES</span></div><div><strong>∞</strong><span>WAYS TO IMPROVE</span></div></div>
+    </section>
+
+    <nav class="law-nav" aria-label="UX laws">
+      <button class="nav-item active" data-target="law-1"><b>01</b><span>Jakob's law</span></button>
+      <button class="nav-item" data-target="law-2"><b>02</b><span>Steering law</span></button>
+      <button class="nav-item" data-target="law-3"><b>03</b><span>Prägnanz</span></button>
+      <button class="nav-item" data-target="law-4"><b>04</b><span>Working memory</span></button>
+      <button class="nav-item" data-target="law-5"><b>05</b><span>Active user</span></button>
+      <button class="nav-item" data-target="law-6"><b>06</b><span>Default effect</span></button>
+    </nav>
+
+    <section class="law-section" id="law-1">
+      <div class="section-heading"><div><div class="law-kicker">LAW 01 — JAKOB'S LAW</div><h2>Put it where <em>they look.</em></h2><p>People bring habits from other apps. Meet their expectations.</p></div><span class="law-number">01 / 06</span></div>
+      <div class="compare-grid">
+        <article class="compare-card bad"><div class="pill red">× CART TOP LEFT</div><div class="mock-shop"><div class="shop-head"><span class="mock-icon">🛒</span><b>shop.</b><span class="mock-icon">☰</span></div><div class="mock-search"></div><div class="mock-products"><i></i><i></i></div><div class="mock-cart">✓ Added to cart</div></div><div class="metric"><strong>3 spots</strong><span>checked to find the cart</span></div></article>
+        <article class="compare-card good"><div class="pill blue">✓ CART TOP RIGHT</div><div class="mock-shop"><div class="shop-head"><span>☰</span><b>shop.</b><span class="cart-highlight">🛒<small>1</small></span></div><div class="mock-search"></div><div class="mock-products"><i></i><i></i></div><div class="mock-cart">✓ Added to cart</div></div><div class="metric"><strong>1 spot</strong><span>checked to find the cart</span></div></article>
+      </div>
+      <div class="rule"><span>RULE</span> Put things where other apps put them.</div>
+    </section>
+
+    <section class="law-section" id="law-2">
+      <div class="section-heading"><div><div class="law-kicker">LAW 02 — STEERING LAW</div><h2>Narrow paths <em>slip.</em></h2><p>Give pointer movement a forgiving target. Wider rows keep a submenu easier to reach.</p></div><span class="law-number">02 / 06</span></div>
+      <div class="compare-grid">
+        <article class="compare-card bad"><div class="pill red">× 24PX ROW</div><div class="menu-demo compact"><div class="menu-list"><span>New</span><span>Open</span><span class="selected">Share</span><span>Export</span><span>Print</span></div><div class="submenu"><b>Email</b><span>Messages</span><span>Copy link</span></div></div><div class="metric"><strong><span id="slips-small">3</span> slips</strong><span>same hand, same wobble</span></div></article>
+        <article class="compare-card good"><div class="pill blue">✓ <span id="row-size-label">48PX</span> ROW</div><div class="menu-demo roomy"><div class="menu-list"><span>New</span><span>Open</span><span class="selected">Share</span><span>Export</span><span>Print</span></div><div class="submenu"><b>Email</b><span>Messages</span><span>Copy link</span></div></div><div class="metric"><strong><span id="slips-large">0</span> slips</strong><span>same hand, same wobble</span></div></article>
+      </div>
+      <div class="control-panel"><label for="row-size">Adjust target row height <strong id="row-size-value">48 px</strong></label><input id="row-size" type="range" min="24" max="64" step="4" value="48"><div class="range-labels"><span>24 px · tight</span><span>64 px · forgiving</span></div></div>
+      <div class="rule"><span>RULE</span> Make interactive paths wide enough to forgive small errors.</div>
+    </section>
+
+    <section class="law-section" id="law-3">
+      <div class="section-heading"><div><div class="law-kicker">LAW 03 — PRÄGNANZ</div><h2>Simple shapes <em>read first.</em></h2><p>The eye takes the simplest form it can find, especially at small sizes.</p></div><span class="law-number">03 / 06</span></div>
+      <div class="compare-grid">
+        <article class="compare-card bad"><div class="pill red">× DETAILED ICON</div><div class="icon-stage"><div class="complex-camera">📷<span>✦</span><i></i></div></div><div class="metric"><strong>10 lost</strong><span>tiny details under 1px at 24px</span></div></article>
+        <article class="compare-card good"><div class="pill blue">✓ SIMPLE ICON</div><div class="icon-stage"><div class="simple-camera"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M7 13h12l5-7h16l5 7h12a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4Z"/><circle cx="32" cy="28" r="11"/><circle cx="32" cy="28" r="5"/></svg></div></div><div class="metric"><strong>0 lost</strong><span>recognizable at small sizes</span></div></article>
+      </div>
+      <div class="control-panel"><label for="icon-size">Preview icon size <strong id="icon-size-value">24 px</strong></label><input id="icon-size" type="range" min="16" max="64" step="4" value="24"><div class="range-labels"><span>16 px</span><span>64 px</span></div><p class="small-note">Compare the silhouette as the icon shrinks. Avoid details that disappear at the size where the icon is actually used.</p></div>
+      <div class="rule"><span>RULE</span> Prefer the simplest recognizable shape.</div>
+    </section>
+
+    <section class="law-section" id="law-4">
+      <div class="section-heading"><div><div class="law-kicker">LAW 04 — WORKING MEMORY</div><h2>Show it, <em>don't ask.</em></h2><p>Names fade fast. Recent items help people recognize instead of recall.</p></div><span class="law-number">04 / 06</span></div>
+      <div class="compare-grid">
+        <article class="compare-card bad"><div class="pill red">× EMPTY SEARCH</div><div class="search-demo"><div class="fake-input">⌕ &nbsp; noise cancelling headphones</div><small>RECENT</small><p>Nothing here. What was it called?</p><div class="keyboard"><span>Q W E R T Y U I O P</span><span>A S D F G H J K L</span><span>Z X C V B N M</span></div></div><div class="metric"><strong>27 keys</strong><span>typed to find it again</span></div></article>
+        <article class="compare-card good"><div class="pill blue">✓ RECENTLY VIEWED</div><div class="search-demo"><div class="fake-input active-input">⌕ &nbsp; Headphones</div><small>RECENTLY VIEWED</small><div class="recent-items"><button class="recent active">🎧<b>Headphones</b></button><button class="recent">💡<b>Desk lamp</b></button><button class="recent">👟<b>Sneakers</b></button></div><small>RECENT SEARCHES</small><div class="chips"><span>desk lamp</span><span>sneakers</span></div></div><div class="metric"><strong>0 keys</strong><span>typed to find it again</span></div></article>
+      </div>
+      <div class="rule"><span>RULE</span> Show recent items. Don't make people remember names.</div>
+    </section>
+
+    <section class="law-section" id="law-5">
+      <div class="section-heading"><div><div class="law-kicker">LAW 05 — ACTIVE USER</div><h2>Nobody reads <em>the manual.</em></h2><p>Teach a feature at the moment it becomes useful, not in a long tour before it is needed.</p></div><span class="law-number">05 / 06</span></div>
+      <div class="compare-grid">
+        <article class="compare-card bad"><div class="pill red">× FIVE-SCREEN TOUR</div><div class="task-demo"><b>Today</b><div class="task-row"></div><div class="task-row short"></div><div class="task-row"></div><button class="add-button" disabled>+</button></div><div class="metric"><strong>5 taps</strong><span>before the app opens</span></div></article>
+        <article class="compare-card good"><div class="pill blue">✓ TIP WHEN NEEDED</div><div class="task-demo"><b>Today</b><div class="task-row"></div><div class="task-row short"></div><div class="task-row"></div><div class="tip-bubble" id="tip-bubble">Tip · Hold + to set a reminder</div><button class="add-button" id="add-task" aria-label="Add task">+</button></div><div class="metric"><strong><span id="tip-taps">0</span> taps</strong><span>before the app opens</span></div></article>
+      </div>
+      <div class="control-panel"><p class="small-note">Try the plus button in the right-hand demo. The contextual hint appears only when the feature is available to use.</p></div>
+      <div class="rule"><span>RULE</span> Teach in context, at the moment of use.</div>
+    </section>
+
+    <section class="law-section" id="law-6">
+      <div class="section-heading"><div><div class="law-kicker">LAW 06 — DEFAULT EFFECT</div><h2>The default <em>decides.</em></h2><p>Most people keep what is already selected. Make the safe choice the default.</p></div><span class="law-number">06 / 06</span></div>
+      <div class="compare-grid">
+        <article class="compare-card bad"><div class="pill red">× OFF BY DEFAULT</div><div class="setting-row"><div><b>Back up photos</b><small>Automatically, on Wi-Fi</small></div><button class="toggle" id="toggle-off" aria-pressed="false"><i></i></button></div><div class="people-label">100 PEOPLE · <b id="off-count">42</b> SAID YES</div><div class="people-grid" id="people-off"></div><div class="metric"><strong>42%</strong><span>said yes · consent study (video)</span></div></article>
+        <article class="compare-card good"><div class="pill blue">✓ ON BY DEFAULT</div><div class="setting-row"><div><b>Back up photos</b><small>Automatically, on Wi-Fi</small></div><button class="toggle on" id="toggle-on" aria-pressed="true"><i></i></button></div><div class="people-label">100 PEOPLE · <b id="on-count">82</b> SAID YES</div><div class="people-grid" id="people-on"></div><div class="metric"><strong>82%</strong><span>said yes · consent study (video)</span></div></article>
+      </div>
+      <div class="control-panel"><p class="small-note">The two percentages are reproduced from the comparison shown in the video (42% vs 82%). Use defaults transparently and never preselect an option that is unsafe or not in the user's interest.</p></div>
+      <div class="rule"><span>RULE</span> Make the safe, user-benefiting choice the default.</div>
+    </section>
+
+    <section class="summary">
+      <div class="eyebrow"><span></span> UX LAWS IN ACTION · PART 3</div>
+      <h2>Six laws. <em>One better experience.</em></h2>
+      <div class="summary-list">
+        <div><b>01</b><strong>Jakob's law</strong><span>Put things where other apps do</span><i>✓</i></div>
+        <div><b>02</b><strong>Steering law</strong><span>Wide rows keep the submenu open</span><i>✓</i></div>
+        <div><b>03</b><strong>Prägnanz</strong><span>Fewer shapes survive small sizes</span><i>✓</i></div>
+        <div><b>04</b><strong>Working memory</strong><span>Show recent items, don't make them recall</span><i>✓</i></div>
+        <div><b>05</b><strong>Active user</strong><span>Teach the moment a feature is used</span><i>✓</i></div>
+        <div><b>06</b><strong>Default effect</strong><span>Pre-select the choice that protects them</span><i>✓</i></div>
+      </div>
+      <a class="back-top" href="#">↑ Back to top</a>
+    </section>
+    <footer class="footer">INTERACTIVE RECREATION · INSPIRED BY THE UPLOADED VIDEO <span>@motion_ui_interface</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
